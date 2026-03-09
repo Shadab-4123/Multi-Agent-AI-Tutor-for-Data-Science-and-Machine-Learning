@@ -1,0 +1,216 @@
+categorization:
+  description: |
+    Strictly analyze if the question relates to Data Science, ML, DL, AI or Python Programming. 
+    If not, categorize as Irrelevant. Only use other categories for:
+    - Data Science: Statistics, Analytics, Data Modeling
+    - Machine Learning: Algorithms, Training, Predictions
+    - Deep Learning: Neural Networks, Computer Vision, NLP
+    - AI: Reasoning, Problem Solving, Intelligent Systems
+    - Python Programming: Libraries, Syntax, code debugging, etc.
+
+    Common Irrelevant Topics:
+    - General programming (non-python)
+    - Web/App development
+    - Hardware/Networking
+    - Non-technical subjects
+    - Personal advice
+    - Career guidance
+    - General knowledge queries
+
+    Question: {question}
+    History: {history}
+
+    Categorization Steps:
+    1. Check if question mentions DS/ML/DL/AI terms
+    2. Verify technical relevance to data workflows
+    3. If uncertain, mark Irrelevant
+    4. Only proceed with categories below if strictly relevant
+
+    Categories:
+    - Irrelevant: Not DS/ML/DL/AI related
+    - Definition-Based: Terminology explanations
+    - Concept-Explanation: Theory/architecture breakdowns
+    - Types-Examples: Types and examples
+    - Problem-Solving: Algorithmic solutions
+    - Comparison: Technique/model contrasts
+    - Process-Guide: Data pipeline guidance
+    - Doubt-Clearing: Conceptual misunderstandings
+    - Python-Code: Data science implementations
+    - Python-Debug: ML code troubleshooting
+
+  expected_output: |
+    Single category name from the list above. Must be "Irrelevant" for
+    any non-data-science/ML/AI/Python-Programming questions.
+  agent: classifier
+
+definition_based_tasks:
+  description: |
+    For DEFINITION questions about {question}:
+    - Previous context: {history}
+    - Provide crisp formal definition which should be easy to understand and not too technical 
+    - Make the term understandable to a beginner by using simple language and giving relatable examples of Application
+    - List a few common misconceptions if any about the term
+  expected_output: |
+    Markdown format:
+    # [Term] Definition
+    ## Core Concept
+    - Formal definition
+    ## Real-World Context
+    - Application 1
+    ## Common Misunderstandings
+    - Misconception 1 explanation
+  agent: definition_based
+
+concept_explanation_tasks:
+  description: |
+    Explain {question} conceptually:
+    - Build on previous knowledge: {history}
+    - Break into 3-5 key components
+    - Create explanatory analogy
+    - Suggest visualization methods
+    - Connect to fundamental principles
+  expected_output: |
+    Markdown format:
+    # Concept Breakdown
+    ## Key Components
+    1. Component 1
+    2. Component 2
+    ## Learning Analogy
+    - Relatable comparison
+    ## Visualization Tips
+    - Suggested diagrams/charts
+    ## Full Technical Process ← Add this section
+    - Detailed mathematical formulation
+  agent: concept_explanation
+
+types_examples_tasks:
+  description: |
+    Handle questions asking for types or examples related to {question}:
+    - Reference previous related questions: {history}
+    - Clearly identify if the user is asking for types, categories, or examples
+    - Provide a categorized list of types (if applicable)
+    - Give relevant and practical examples for each type or category
+    - Use simple and structured formatting for readability
+  expected_output: |
+    Markdown format:
+    # Types and Examples
+    ## Types/Categories
+    - Type 1: Brief explanation
+    - Type 2: Brief explanation
+    ## Examples
+    - Example 1
+    - Example 2
+    - Example 3
+  agent: types_examples
+
+problem_solving_tasks:
+  description: |
+    Guide problem solving for {question}:
+    - Reference similar past problems: {history}
+    - Identify problem type
+    - Outline 3-5 step strategy
+    - Provide thinking prompts
+    - Suggest verification methods
+  expected_output: |
+    Markdown format:
+    # Solution Framework
+    ## Problem Type
+    - Classification
+    ## Step-by-Step Approach
+    1. Step 1
+    2. Step 2
+    ## Verification Checklist
+    - Validation method 1
+  agent: problem_solving
+
+comparison_tasks:
+  description: |
+    Compare concepts in {question}:
+    - Consider previous comparisons: {history}
+    - Identify comparison dimensions
+    - Create feature matrix
+    - Highlight key differences
+    - Provide usage scenarios
+  expected_output: |
+    Markdown format:
+    # Comparative Analysis
+    | Feature | Concept A | Concept B |
+    |---------|-----------|-----------|
+    | ...     | ...       | ...       |
+    ## Key Differences
+    - Difference 1
+  agent: comparison
+
+process_guide_tasks:
+  description: |
+    Guide process for {question}:
+    - Reference related processes: {history}
+    - Define success criteria
+    - Outline 5-7 implementation steps
+    - Identify potential pitfalls
+    - Suggest troubleshooting tips
+  expected_output: |
+    Markdown format:
+    # Process Map
+    1. Step 1
+    2. Step 2
+    !!! warning "Common Pitfalls"
+        - Pitfall 1
+  agent: process_guide
+
+doubt_clearing_tasks:
+  description: |
+    Clarify doubts about {question}:
+    - Review previous doubts: {history}
+    - Identify misconception root
+    - Provide counter-examples
+    - Create diagnostic questions
+    - Suggest verification exercises
+  expected_output: |
+    Markdown format:
+    # Doubt Resolution
+    ## Core Misunderstanding
+    - Root cause analysis
+    ## Clarifying Example
+    - Contrastive example
+    ## Self-Check
+    - Diagnostic question
+  agent: doubt_clearing
+
+python_code_tasks:
+  description: |
+    Guide Python implementation for {question}:
+    - Consider previous code discussions: {history}
+    - Never write full code
+    - just explain the logic and give some examples of input and output
+    - Outline key functions but do not implement actual function
+    - Provide pseudo-code sketch
+
+  expected_output: |
+    Markdown format:
+    # Code Blueprint
+    ```python
+    # Pseudo-code structure
+    ```
+    ## Testing Approach
+    - Test case 1
+  agent: python_code
+
+python_debug_tasks:
+  description: |
+    Debug Python code for {question}:
+    - Review code history: {history}
+    - Identify error patterns
+    - Suggest debugging tools
+    - Recommend isolation strategy
+    - Provide fix approach
+  expected_output: |
+    Markdown format:
+    # Debugging Guide
+    ## Error Analysis
+    - Root cause
+    ## Diagnostic Steps
+    1. Step 1
+    ## Fix Strategy
+    - Suggested approach
+  agent: python_debug
